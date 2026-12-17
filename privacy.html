@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Hylki Calendar</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0b1220;
+      --surface: #121c30;
+      --border: rgba(255, 255, 255, 0.1);
+      --fg: #eef2f8;
+      --muted: #9fb0cc;
+      --accent: #3584e4;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f7fc;
+        --surface: #ffffff;
+        --border: rgba(24, 38, 64, 0.1);
+        --fg: #182338;
+        --muted: #546482;
+        --accent: #1c71d8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cantarell", "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 44px 24px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; }
+    h1 { font-size: 32px; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    h2 { font-size: 20px; margin: 28px 0 10px; }
+    p, li { color: var(--fg); font-size: 15px; }
+    ul { padding-left: 22px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 20px 0;
+    }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="Hylki Calendar icon">
+        <span>Hylki Calendar</span>
+      </a>
+      <nav>
+        <a href="./">Home</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </header>
+
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: December 17, 2026 &bull; Application: Hylki Calendar (<code>io.github.mtharpe.HylkiCalendar</code>)</p>
+
+    <div class="callout">
+      <strong>Summary:</strong> Hylki Calendar is a local desktop application. It connects directly
+      from your computer to the calendar providers you explicitly sign in to (such as Google Calendar,
+      Microsoft 365, or CalDAV servers). Hylki Calendar operates <strong>no backend servers</strong>,
+      collects <strong>no analytics or telemetry</strong>, and never sells, rents, or shares your data
+      with any third party.
+    </div>
+
+    <h2>1. Data Accessed</h2>
+    <p>When you connect a Google account using <strong>Sign In with Google</strong>, Hylki Calendar requests:</p>
+    <ul>
+      <li><code>https://www.googleapis.com/auth/calendar</code> — to list your calendars, sync events, create/edit/delete events, respond to meeting invitations (Accept, Tentative, Decline), and attach Google Meet conferencing links when requested by you.</li>
+      <li><code>openid</code>, <code>email</code>, and <code>profile</code> — to identify your account in the sidebar and match your email address against event attendee lists for invitation replies.</li>
+    </ul>
+    <p>
+      If you connect other providers (Microsoft 365, CalDAV, WebCal, or Zoom), Hylki Calendar accesses
+      only the calendar, invitation, and meeting data required to provide the same desktop calendar
+      functionality directly with those providers.
+    </p>
+
+    <h2>2. How Data Is Used</h2>
+    <ul>
+      <li>Display your calendars, events, reminders, and unanswered meeting invitations on your local desktop.</li>
+      <li>Synchronize edits, new events, conference links, and invitation replies back to your chosen calendar provider when you initiate those actions.</li>
+      <li>Provide offline viewing and fast search via a local cache on your device.</li>
+    </ul>
+    <p>Hylki Calendar does <strong>not</strong> use your data for advertising, profiling, AI/ML model training, or any purpose unrelated to operating your desktop calendar.</p>
+
+    <h2>3. Data Storage and Security</h2>
+    <ul>
+      <li><strong>OAuth Tokens:</strong> Access and refresh tokens are stored exclusively in your operating system's native secret store (FreeDesktop Secret Service / OS Keyring) and are never sent to any server other than the OAuth provider's official token endpoint.</li>
+      <li><strong>Local Calendar Cache:</strong> Synced calendar metadata and events are cached locally on your computer inside an encrypted SQLCipher database stored under your user data directory with owner-only (<code>0700</code>) permissions.</li>
+      <li><strong>Transport Security:</strong> All network requests to Google, Microsoft, Zoom, and CalDAV endpoints use HTTPS/TLS directly from your device.</li>
+    </ul>
+
+    <h2>4. Data Sharing and Third-Party Transfers</h2>
+    <p>
+      Hylki Calendar does not transfer, sell, or share your personal or calendar data with the
+      developer or any third party. Network traffic occurs solely between your local device and the
+      official API endpoints of the calendar or conferencing providers you configure.
+    </p>
+
+    <h2>5. Google API Services User Data Policy (Limited Use)</h2>
+    <p>
+      Hylki Calendar's use and transfer to any other app of information received from Google APIs will
+      adhere to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+      including the Limited Use requirements. Specifically, Hylki Calendar does not transfer Google
+      user data to third parties, does not use Google user data for serving advertisements, does not
+      allow humans to read user data, and does not use Google Workspace APIs to develop, improve, or
+      train generalized AI or machine learning models.
+    </p>
+
+    <h2>6. Data Retention and Deletion</h2>
+    <ul>
+      <li><strong>Removing an account in Hylki Calendar:</strong> Open <em>Accounts &amp; Conferencing</em>, select the account, and click <strong>Remove Account</strong>. This deletes the account's cached calendars, events, and locally stored OAuth tokens from your device.</li>
+      <li><strong>Revoking Google access:</strong> You may revoke Hylki Calendar's access to your Google account at any time from <a href="https://myaccount.google.com/permissions">Google Account Permissions</a>.</li>
+      <li><strong>Uninstalling:</strong> Removing the application and deleting your local data directory (<code>~/.local/share/hylki-calendar</code>) removes all locally cached calendar data.</li>
+    </ul>
+
+    <h2>7. Contact</h2>
+    <p>
+      If you have questions or privacy requests regarding Hylki Calendar, please open an issue at
+      <a href="https://github.com/mtharpe/hylki-calendar-site/issues">github.com/mtharpe/hylki-calendar-site/issues</a>.
+    </p>
+
+    <footer>
+      <a href="./">Back to Hylki Calendar</a> &middot; <a href="./terms.html">Terms of Service</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service — Hylki Calendar</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0b1220;
+      --border: rgba(255, 255, 255, 0.1);
+      --fg: #eef2f8;
+      --muted: #9fb0cc;
+      --accent: #3584e4;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f7fc;
+        --border: rgba(24, 38, 64, 0.1);
+        --fg: #182338;
+        --muted: #546482;
+        --accent: #1c71d8;
+      }
+    }
+    body {
+      margin: 0;
+      font-family: "Cantarell", "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 44px 24px 64px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 14px; }
+    h1 { font-size: 32px; margin: 0 0 8px; }
+    .meta { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
+    h2 { font-size: 20px; margin: 28px 0 10px; }
+    a { color: var(--accent); }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="Hylki Calendar icon">
+        <span>Hylki Calendar</span>
+      </a>
+      <nav>
+        <a href="./">Home</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </header>
+
+    <h1>Terms of Service</h1>
+    <p class="meta">Effective date: December 17, 2026</p>
+
+    <h2>1. Open-Source Software License</h2>
+    <p>
+      Hylki Calendar is open-source desktop software licensed under the GNU Affero General Public
+      License v3.0 or later (AGPL-3.0-or-later).
+    </p>
+
+    <h2>2. Your Accounts and Data</h2>
+    <p>
+      Hylki Calendar runs locally on your device and connects directly to third-party calendar and
+      conferencing services (such as Google Calendar, Microsoft 365, CalDAV, and Zoom) using
+      credentials you authorize. Your use of those services remains subject to each provider's own
+      terms of service. You retain full ownership and control of your calendar data.
+    </p>
+
+    <h2>3. Disclaimer of Warranty</h2>
+    <p>
+      Hylki Calendar is provided "as is", without warranty of any kind, express or implied, including
+      but not limited to warranties of merchantability, fitness for a particular purpose, and
+      non-infringement. In no event shall the authors or contributors be liable for any claim,
+      damages, or other liability arising from use of the software.
+    </p>
+
+    <h2>4. Privacy</h2>
+    <p>
+      Please review our <a href="./privacy.html">Privacy Policy</a> for details on how Hylki Calendar
+      handles OAuth tokens and local calendar caches.
+    </p>
+
+    <footer>
+      <a href="./">Back to Hylki Calendar</a> &middot; <a href="./privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hylki Calendar — Standalone Desktop Calendar for Linux</title>
+  <meta name="description" content="Hylki Calendar is a fast, standalone desktop calendar client for Linux with direct Google Calendar, Microsoft 365, and CalDAV sync.">
+  <link rel="icon" type="image/png" href="./icon.png">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0b1220;
+      --surface: #121c30;
+      --border: rgba(255, 255, 255, 0.1);
+      --fg: #eef2f8;
+      --muted: #9fb0cc;
+      --accent: #3584e4;
+      --accent-soft: rgba(53, 132, 228, 0.14);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f4f7fc;
+        --surface: #ffffff;
+        --border: rgba(24, 38, 64, 0.1);
+        --fg: #182338;
+        --muted: #546482;
+        --accent: #1c71d8;
+        --accent-soft: rgba(28, 113, 216, 0.1);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cantarell", "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--fg); }
+    .hero {
+      padding: 44px 0 32px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+    }
+    .lead {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 0 28px;
+    }
+    .cta {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+      margin-right: 12px;
+    }
+    .cta-secondary {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .card h2 {
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
+    section { margin-top: 36px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      padding: 2px 5px;
+      border-radius: 4px;
+      background: rgba(128, 128, 128, 0.14);
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="Hylki Calendar icon">
+        <span>Hylki Calendar</span>
+      </a>
+      <nav>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="hero">
+        <span class="badge">Native Rust + GTK4 &bull; AGPL-3.0</span>
+        <h1>A fast, standalone desktop calendar for any Linux window manager.</h1>
+        <p class="lead">
+          Hylki Calendar connects directly from your computer to Google Calendar, Microsoft 365,
+          CalDAV, and WebCal with zero background desktop daemons and zero third-party cloud servers.
+        </p>
+        <a class="cta" href="./privacy.html">Privacy Policy</a>
+        <a class="cta-secondary" href="./terms.html">Terms of Service</a>
+      </div>
+
+      <section>
+        <div class="grid">
+          <div class="card">
+            <h2>Direct Multi-Provider Sync</h2>
+            <p>Native Google Calendar API v3, Microsoft Graph v1.0, CalDAV (Nextcloud, Fastmail, iCloud, Radicale), WebCal, and offline local calendars.</p>
+          </div>
+          <div class="card">
+            <h2>Invitation Inbox &amp; Reliable RSVPs</h2>
+            <p>Dedicated Unanswered Invitation Inbox with Accept, Tentative, and Decline replies — including recurring single-instance and series scopes.</p>
+          </div>
+          <div class="card">
+            <h2>Built-In Conferencing &amp; SSO</h2>
+            <p>Attach Google Meet, Microsoft Teams, or Zoom links with personal and enterprise SSO browser sign-in (OAuth 2.0 PKCE).</p>
+          </div>
+          <div class="card">
+            <h2>Local-First &amp; Private</h2>
+            <p>Calendar cache is encrypted locally with SQLCipher and OAuth tokens are stored exclusively in your operating system keyring.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" style="margin-top: 32px;">
+        <h2>How Hylki Calendar Uses Google Account Access</h2>
+        <p>
+          When you click <strong>Sign In with Google</strong> inside Hylki Calendar, the app opens your
+          system browser to Google's official OAuth 2.0 screen and requests permission to read and manage
+          your Google Calendars (<code>https://www.googleapis.com/auth/calendar</code>) and basic profile
+          identity (<code>openid</code>, <code>email</code>, <code>profile</code>). All communication
+          happens directly between your computer and Google's servers — Hylki Calendar operates no
+          intermediary server and never collects, sells, or shares your data. See our
+          <a href="./privacy.html" style="color: var(--accent);">Privacy Policy</a> for full details.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; Hylki Calendar &bull; Licensed under AGPL-3.0-or-later</span>
+      <span>
+        <a href="./privacy.html">Privacy Policy</a> &middot;
+        <a href="./terms.html">Terms of Service</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
